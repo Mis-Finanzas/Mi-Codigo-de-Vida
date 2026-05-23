@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CÓDIGO DE VIDA</title>
+<link rel="icon" href="favicon.png">
+<link rel="preload" href="logo.png" as="image">
+<meta name="theme-color" content="#0a0a0a">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Microgramma;src:url('microgramma.otf') format('opentype');font-weight:bold;font-style:normal}
+:root {
+  --teal:#58BFBC; --azul:#4C8FAA; --arena:#EFCC94;
+  --crema:#ECDCC5; --negro:#0d0d0d; --oscuro:#1a1a1a;
+  --text:#ECDCC5; --mg:'Microgramma','Roboto Condensed',sans-serif;
+  --bd:'Roboto Condensed',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{animation:pageIn .6s ease both;font-family:var(--bd);font-weight:300;background:var(--negro);color:var(--crema);overflow-x:hidden}
+body.no-scroll{overflow:hidden}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--teal)}
+
+/* INTRO */
+
+to{opacity:1;transform:scale(1) rotate(0)}}
+50%{transform:scale(1.3);opacity:1}}
+to{opacity:0;transform:scale(2.5) rotate(5deg);filter:blur(10px)}}
+to{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}}
+to{opacity:0;transform:scale(1.08);filter:blur(4px)}}
+to{opacity:0}}
+
+/* NAVBAR */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(13,13,13,.93);backdrop-filter:blur(16px);border-bottom:1px solid rgba(88,191,188,.1);transition:all .3s}
+.nav.scrolled{box-shadow:0 4px 32px rgba(0,0,0,.5)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 28px;height:66px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-logo img{height:38px;filter:brightness(0) invert(1)}
+.nav-logo-txt{font-family:var(--mg);font-size:12px;letter-spacing:2px;color:var(--crema);text-transform:uppercase;line-height:1.2}
+.nav-logo-txt span{color:var(--teal);display:block;font-size:9px;letter-spacing:3px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-family:var(--mg);font-size:9px;letter-spacing:2px;color:rgba(236,220,197,.5);text-decoration:none;text-transform:uppercase;transition:color .2s;position:relative;padding-bottom:3px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:currentColor;transition:width .3s}
+.nav-links a:hover{color:var(--teal)}
+.nav-links a:hover::after{width:100%}
+.nav-btn{font-family:var(--mg);font-size:9px;letter-spacing:2px;background:var(--teal);color:var(--negro);border:none;padding:10px 22px;border-radius:2px;cursor:pointer;transition:all .2s;text-transform:uppercase}
+.nav-btn:hover{background:var(--arena);transform:translateY(-1px)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.burger span{display:block;width:22px;height:1.5px;background:var(--crema);transition:all .3s}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--negro);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 24px 60px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(88,191,188,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(88,191,188,.03) 1px,transparent 1px);background-size:60px 60px}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(88,191,188,.06) 0%,transparent 60%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.hero-content{position:relative;z-index:1;text-align:center;max-width:800px;animation:heroIn .8s .2s ease both}
+@keyframes heroIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-logo-img{height:90px;filter:brightness(0) invert(1);margin-bottom:28px;animation:float 5s ease-in-out infinite}
+@keyframes pageIn{from{opacity:0}to{opacity:1}} @keyframes float{0%,100%{transform:translateY(0) rotate(0);filter:brightness(0) invert(1) drop-shadow(0 0 0 rgba(88,191,188,0))}50%{transform:translateY(-12px) rotate(1deg);filter:brightness(0) invert(1) drop-shadow(0 0 20px rgba(88,191,188,.5))}}
+.hero-eye{font-family:var(--mg);font-size:9px;letter-spacing:5px;color:var(--teal);text-transform:uppercase;margin-bottom:16px}
+.hero-title{font-family:var(--mg);font-size:clamp(52px,10vw,100px);color:var(--crema);line-height:.9;text-transform:uppercase;letter-spacing:-1px;text-shadow:0 4px 0 rgba(88,191,188,.25),0 12px 40px rgba(0,0,0,.5)}
+.hero-title .line2{color:var(--teal);display:block}
+.hero-sub{font-size:16px;color:rgba(236,220,197,.5);line-height:1.8;margin:24px 0 40px;max-width:500px;margin-left:auto;margin-right:auto}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:56px}
+.btn-p{font-family:var(--mg);font-size:10px;letter-spacing:2px;background:var(--teal);color:var(--negro);border:none;padding:15px 36px;border-radius:2px;cursor:pointer;transition:all .25s;text-transform:uppercase;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.btn-p:hover{background:var(--arena);transform:translateY(-3px);box-shadow:0 7px 0 rgba(0,0,0,.3)}
+.btn-p:active{transform:translateY(1px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.btn-s{font-family:var(--mg);font-size:10px;letter-spacing:2px;background:transparent;color:var(--crema);border:1px solid rgba(236,220,197,.2);padding:15px 36px;border-radius:2px;cursor:pointer;transition:all .25s;text-transform:uppercase}
+.btn-s:hover{border-color:var(--teal);color:var(--teal)}
+.hero-cards{display:flex;gap:2px}
+.h-card{flex:1;padding:24px 20px;cursor:pointer;transition:all .3s;border-top:2px solid;position:relative;overflow:hidden}
+.h-card::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.05) 50%,transparent 60%);opacity:0;background-size:200%;transition:opacity .3s}
+.h-card:hover::after{opacity:1;animation:shimmer .7s ease}
+@keyframes shimmer{from{background-position:-200% 0}to{background-position:200% 0}}
+.h-card.mem{background:rgba(88,191,188,.05);border-color:var(--teal)}
+.h-card.hue{background:rgba(239,204,148,.05);border-color:var(--arena)}
+.h-card.cui{background:rgba(76,143,170,.05);border-color:var(--azul)}
+.h-card:hover{transform:translateY(-6px)}
+.h-card-lbl{font-family:var(--mg);font-size:8px;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;display:block}
+.mem .h-card-lbl{color:var(--teal)}
+.hue .h-card-lbl{color:var(--arena)}
+.cui .h-card-lbl{color:var(--azul)}
+.h-card-ico{font-size:26px;display:block;margin-bottom:8px}
+.h-card-name{font-family:var(--mg);font-size:16px;color:var(--crema);text-transform:uppercase}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;animation:fadeUp 1s 1s ease both;z-index:2}
+@keyframes fadeUp{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.scroll-hint span{font-family:var(--mg);font-size:7px;letter-spacing:3px;color:rgba(88,191,188,.4);text-transform:uppercase}
+.scroll-mouse{width:20px;height:32px;border:1px solid rgba(88,191,188,.3);border-radius:10px;position:relative}
+.scroll-mouse::after{content:'';position:absolute;top:5px;left:50%;transform:translateX(-50%);width:2px;height:5px;background:var(--teal);border-radius:2px;animation:scrollDot 1.5s ease-in-out infinite}
+@keyframes scrollDot{0%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(13px)}}
+
+/* SECTIONS */
+.sec{padding:100px 24px;position:relative;overflow:hidden}
+.container{max-width:1200px;margin:0 auto}
+.sec-eye{font-family:var(--mg);font-size:8px;letter-spacing:4px;text-transform:uppercase;display:block;margin-bottom:14px}
+.sec-title{font-family:var(--mg);font-size:clamp(36px,6vw,68px);line-height:.9;text-transform:uppercase;letter-spacing:-1px;margin-bottom:18px}
+.sec-desc{font-size:15px;line-height:1.8;max-width:520px;opacity:.6}
+.sec-header{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end;margin-bottom:56px}
+.sec-cta{font-family:var(--mg);font-size:9px;letter-spacing:2px;border:none;padding:14px 24px;border-radius:2px;cursor:pointer;transition:all .25s;text-transform:uppercase;white-space:nowrap;align-self:flex-end}
+
+/* FEAT GRID */
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:48px}
+.feat{padding:28px 22px;border-top:1px solid;transition:all .3s}
+.feat-ico{font-size:28px;display:block;margin-bottom:12px;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.feat:hover .feat-ico{transform:scale(1.3) rotate(-5deg) translateY(-4px)}
+.feat h3{font-family:var(--mg);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.feat p{font-size:12px;line-height:1.7;opacity:.55}
+
+/* DEMO */
+.demo-grid{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:start}
+.demo-card{border-radius:8px;padding:28px;border:1px solid rgba(255,255,255,.07)}
+.demo-aside{display:flex;flex-direction:column;gap:16px;align-items:center}
+.qr-box{background:rgba(0,0,0,.4);border-radius:8px;padding:24px;text-align:center;border:1px solid rgba(255,255,255,.08);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.qr-box:hover{transform:perspective(400px) rotateY(15deg) rotateX(5deg) scale(1.05)}
+.qr-box svg{transition:filter .3s}
+.qr-box:hover svg{filter:drop-shadow(0 0 12px rgba(88,191,188,.5))}
+.qr-lbl{font-family:var(--mg);font-size:8px;letter-spacing:2px;text-transform:uppercase;opacity:.4;margin-top:10px;display:block}
+.btn-dl{width:100%;font-family:var(--mg);font-size:9px;letter-spacing:2px;border:none;padding:11px;border-radius:2px;cursor:pointer;transition:all .2s;text-transform:uppercase}
+.btn-sec{width:100%;font-family:var(--mg);font-size:9px;letter-spacing:2px;border:none;padding:14px;border-radius:2px;cursor:pointer;transition:all .2s;text-transform:uppercase}
+
+/* MEMORIAS */
+.s-mem{background:var(--negro)}
+.s-mem .sec-eye{color:var(--teal)}
+.s-mem .sec-title{color:var(--crema)}
+.s-mem .sec-title span{color:var(--teal)}
+.s-mem .feat{background:rgba(88,191,188,.04);border-color:rgba(88,191,188,.12)}
+.s-mem .feat:hover{background:rgba(88,191,188,.09);border-color:var(--teal)}
+.s-mem .feat h3{color:var(--teal)}
+.s-mem .feat p{color:var(--crema)}
+.s-mem .demo-card{background:rgba(88,191,188,.04)}
+.s-mem .sec-cta{background:var(--teal);color:var(--negro)}
+.s-mem .sec-cta:hover{background:var(--crema)}
+.s-mem .btn-dl{background:rgba(88,191,188,.12);color:var(--teal)}
+.s-mem .btn-dl:hover{background:var(--teal);color:var(--negro)}
+.s-mem .btn-sec{background:var(--teal);color:var(--negro)}
+.s-mem .btn-sec:hover{background:var(--crema)}
+
+/* Memorial card */
+.mem-card{background:rgba(13,13,13,.8);border-radius:8px;padding:24px}
+.mem-head{display:flex;gap:14px;align-items:center;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(88,191,188,.1)}
+.mem-av{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--azul));display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.mem-name{font-family:var(--mg);font-size:17px;color:var(--crema)}
+.mem-dates{font-size:11px;color:var(--teal);letter-spacing:2px}
+.mem-bio{font-size:12px;color:rgba(236,220,197,.55);line-height:1.7;font-style:italic;margin-bottom:16px}
+.mem-photos{display:flex;gap:6px;margin-bottom:16px}
+.mem-ph{flex:1;aspect-ratio:1;background:linear-gradient(135deg,rgba(88,191,188,.15),rgba(76,143,170,.15));border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:16px;border:1px solid rgba(88,191,188,.1);cursor:pointer;transition:all .3s}
+.mem-ph:nth-child(odd):hover{transform:scale(1.1) rotate(-4deg)}
+.mem-ph:nth-child(even):hover{transform:scale(1.1) rotate(4deg)}
+.com-title{font-family:var(--mg);font-size:8px;letter-spacing:2px;color:rgba(236,220,197,.35);text-transform:uppercase;margin-bottom:10px}
+.com-bub{background:rgba(88,191,188,.05);border-left:2px solid var(--teal);border-radius:0 6px 6px 0;padding:10px 12px;margin-bottom:8px;position:relative;transition:all .25s}
+.com-bub:hover{transform:translateX(4px);background:rgba(88,191,188,.1)}
+.com-bub strong{font-size:9px;color:var(--teal);letter-spacing:1px;display:block;margin-bottom:3px;text-transform:uppercase}
+.com-bub p{font-size:12px;color:rgba(236,220,197,.7);line-height:1.5}
+.com-bub .edt{position:absolute;top:6px;right:6px;background:none;border:none;font-size:10px;color:rgba(236,220,197,.25);cursor:pointer}
+.com-bub .edt:hover{color:var(--teal)}
+.com-form{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.com-form input,.com-form textarea{background:rgba(255,255,255,.04);border:1px solid rgba(88,191,188,.18);border-radius:3px;padding:8px 12px;color:var(--crema);font-family:var(--bd);font-size:12px;outline:none;transition:border-color .2s,box-shadow .2s;resize:none}
+.com-form input:focus,.com-form textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(88,191,188,.1)}
+.com-form input::placeholder,.com-form textarea::placeholder{color:rgba(236,220,197,.25)}
+.btn-com{background:var(--teal);color:var(--negro);border:none;padding:9px;border-radius:2px;font-family:var(--mg);font-size:8px;letter-spacing:2px;cursor:pointer;transition:all .2s;text-transform:uppercase;width:100%}
+.btn-com:hover{background:var(--crema)}
+
+/* HUELLAS */
+.s-hue{background:var(--arena)}
+.s-hue .sec-eye{color:rgba(28,28,28,.45)}
+.s-hue .sec-title{color:#1C1C1C}
+.s-hue .sec-title span{color:rgba(28,28,28,.6)}
+.s-hue .sec-desc{color:rgba(28,28,28,.6)}
+.s-hue .feat{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.1)}
+.s-hue .feat:hover{background:rgba(0,0,0,.1);border-color:rgba(0,0,0,.3)}
+.s-hue .feat h3{color:#1C1C1C}
+.s-hue .feat p{color:rgba(28,28,28,.6)}
+.s-hue .demo-card{background:rgba(255,255,255,.3);border-color:rgba(0,0,0,.08)}
+.s-hue .sec-cta{background:var(--negro);color:var(--arena)}
+.s-hue .sec-cta:hover{background:var(--azul);color:white}
+.s-hue .btn-dl{background:rgba(0,0,0,.1);color:#1C1C1C}
+.s-hue .btn-dl:hover{background:var(--negro);color:var(--arena)}
+.s-hue .btn-sec{background:var(--negro);color:var(--arena)}
+.s-hue .btn-sec:hover{background:var(--azul);color:white}
+.s-hue .qr-box{background:rgba(0,0,0,.1);border-color:rgba(0,0,0,.12)}
+.s-hue .qr-lbl{color:rgba(28,28,28,.4)}
+
+/* Pet card */
+.pet-card{background:rgba(255,255,255,.5);border-radius:8px;padding:24px;text-align:center}
+.pet-av{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#333,#555);display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 12px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.pet-name{font-family:var(--mg);font-size:22px;color:#1C1C1C}
+.pet-breed{font-size:11px;color:rgba(28,28,28,.5);letter-spacing:1px;margin-bottom:10px}
+.pet-desc{font-size:12px;color:rgba(28,28,28,.6);line-height:1.7;margin-bottom:14px}
+.pet-contacts{display:flex;flex-direction:column;gap:7px}
+.pet-ci{background:rgba(0,0,0,.07);border-radius:3px;padding:7px 12px;font-size:12px;font-weight:700;color:#1C1C1C;display:flex;align-items:center;gap:7px}
+
+/* CUIDADOS */
+.s-cui{background:var(--azul)}
+.s-cui .sec-eye{color:rgba(236,220,197,.5)}
+.s-cui .sec-title{color:var(--crema)}
+.s-cui .sec-title span{color:var(--arena)}
+.s-cui .sec-desc{color:rgba(236,220,197,.65)}
+.s-cui .feat{background:rgba(0,0,0,.1);border-color:rgba(236,220,197,.12)}
+.s-cui .feat:hover{background:rgba(0,0,0,.2);border-color:rgba(236,220,197,.35)}
+.s-cui .feat h3{color:var(--arena)}
+.s-cui .feat p{color:rgba(236,220,197,.65)}
+.s-cui .demo-card{background:rgba(0,0,0,.12);border-color:rgba(236,220,197,.08)}
+.s-cui .sec-cta{background:var(--arena);color:var(--negro)}
+.s-cui .sec-cta:hover{background:var(--crema)}
+.s-cui .btn-dl{background:rgba(236,220,197,.12);color:var(--crema)}
+.s-cui .btn-dl:hover{background:var(--crema);color:var(--azul)}
+.s-cui .btn-sec{background:var(--arena);color:var(--negro)}
+.s-cui .btn-sec:hover{background:var(--crema)}
+.s-cui .qr-box{background:rgba(0,0,0,.15);border-color:rgba(236,220,197,.08)}
+.s-cui .qr-lbl{color:rgba(236,220,197,.35)}
+
+/* Salud card */
+.sal-card{background:rgba(0,0,0,.15);border-radius:8px;padding:24px;border:1px solid rgba(236,220,197,.08)}
+.sal-head{display:flex;gap:12px;align-items:center;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(236,220,197,.08)}
+.sal-av{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--arena),var(--crema));display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.sal-name{font-family:var(--mg);font-size:17px;color:var(--crema)}
+.sal-dni{font-size:11px;color:rgba(236,220,197,.45);letter-spacing:1px}
+.blood{background:#c0392b;color:white;font-family:var(--mg);font-size:15px;padding:3px 10px;border-radius:3px;margin-top:5px;display:inline-block}
+.sal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.sal-item{background:rgba(0,0,0,.15);border-radius:5px;padding:10px 11px}
+.sal-item.danger{border-left:2px solid var(--arena)}
+.sal-item .lbl{font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(236,220,197,.35);display:block;margin-bottom:3px}
+.sal-item .val{font-size:12px;font-weight:700;color:var(--crema)}
+.emerg{display:flex;gap:8px}
+.btn-911{flex:1;background:#c0392b;color:white;border:none;padding:13px;border-radius:3px;font-family:var(--mg);font-size:10px;letter-spacing:1px;cursor:pointer;animation:p911 2.5s infinite;text-transform:uppercase}
+@keyframes p911{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.5)}50%{box-shadow:0 0 0 8px rgba(192,57,43,0)}}
+.btn-911:hover{animation:none;background:#922b21}
+.btn-wa{flex:1;background:#25D366;color:white;border:none;padding:13px;border-radius:3px;font-family:var(--mg);font-size:10px;letter-spacing:1px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;text-transform:uppercase}
+.btn-wa:hover{background:#1ebe57;transform:scale(1.03)}
+
+/* PLANES */
+.s-pla{background:#111}
+.s-pla .sec-eye{color:var(--teal)}
+.s-pla .sec-title{color:var(--crema)}
+.s-pla .sec-title span{color:var(--arena)}
+.toggle-wrap{display:flex;align-items:center;justify-content:center;gap:14px;margin:36px 0 48px}
+.tog-lbl{font-family:var(--mg);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(236,220,197,.4);transition:color .2s}
+.tog-lbl.on{color:var(--teal)}
+.tog-btn{width:46px;height:24px;background:rgba(255,255,255,.1);border:1px solid rgba(88,191,188,.3);border-radius:50px;cursor:pointer;position:relative;padding:0;transition:all .3s}
+.tog-btn.active{background:var(--teal);border-color:var(--teal)}
+.tog-knob{position:absolute;top:2px;left:2px;width:18px;height:18px;background:white;border-radius:50%;transition:transform .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.tog-btn.active .tog-knob{transform:translateX(22px)}
+.anual-chip{background:var(--teal);color:var(--negro);font-family:var(--mg);font-size:7px;letter-spacing:1.5px;padding:2px 7px;border-radius:2px;text-transform:uppercase;margin-left:6px;vertical-align:middle}
+.planes-stack{display:flex;flex-direction:column;gap:2px;max-width:860px;margin:0 auto 40px}
+.p-row{display:grid;grid-template-columns:64px 1fr 180px;align-items:stretch;border:1px solid rgba(255,255,255,.07);border-radius:3px;overflow:hidden;cursor:pointer;transition:all .3s}
+.p-row:hover{border-color:rgba(88,191,188,.3);transform:translateX(4px)}
+.p-row.hue-r:hover{border-color:rgba(239,204,148,.3)}
+.p-row.cui-r:hover{border-color:rgba(76,143,170,.3)}
+.p-ico{display:flex;align-items:center;justify-content:center;font-size:26px;padding:24px 0}
+.mem-r .p-ico{background:rgba(88,191,188,.08);border-right:2px solid var(--teal)}
+.hue-r .p-ico{background:rgba(239,204,148,.08);border-right:2px solid var(--arena)}
+.cui-r .p-ico{background:rgba(76,143,170,.1);border-right:2px solid var(--azul)}
+.p-body{padding:20px 24px}
+.p-name{font-family:var(--mg);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:6px}
+.mem-r .p-name{color:var(--teal)}
+.hue-r .p-name{color:var(--arena)}
+.cui-r .p-name{color:var(--azul)}
+.p-desc{font-size:12px;color:rgba(236,220,197,.45);margin-bottom:10px;line-height:1.6}
+.p-chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:2px;padding:3px 9px;font-size:10px;color:rgba(236,220,197,.5);transition:all .2s;cursor:default}
+.chip:hover{color:var(--teal);border-color:rgba(88,191,188,.3);background:rgba(88,191,188,.08)}
+.hue-r .chip:hover{color:var(--arena);border-color:rgba(239,204,148,.3)}
+.cui-r .chip:hover{color:#7eb8d4;border-color:rgba(76,143,170,.3)}
+.p-price{padding:20px 24px;border-left:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(255,255,255,.02)}
+.p-num{font-family:var(--mg);font-size:38px;color:var(--crema);line-height:1;transition:color .3s,transform .3s}
+.p-row:hover .p-num{color:var(--arena);transform:scale(1.06)}
+.p-sym{font-size:18px;color:var(--teal);vertical-align:super;margin-right:2px}
+.p-per{font-family:var(--mg);font-size:8px;letter-spacing:1.5px;color:rgba(236,220,197,.3);text-transform:uppercase;text-align:center}
+.p-trial{background:rgba(88,191,188,.08);border:1px solid rgba(88,191,188,.18);color:var(--teal);font-family:var(--mg);font-size:7px;letter-spacing:1.5px;padding:3px 9px;border-radius:2px;text-transform:uppercase}
+.p-btn{width:100%;background:transparent;color:var(--teal);border:1px solid rgba(88,191,188,.25);padding:9px;border-radius:2px;font-family:var(--mg);font-size:8px;letter-spacing:2px;cursor:pointer;transition:all .2s;text-transform:uppercase}
+.p-btn:hover{background:var(--teal);color:var(--negro)}
+.hue-r .p-btn{color:var(--arena);border-color:rgba(239,204,148,.25)}
+.hue-r .p-btn:hover{background:var(--arena);color:var(--negro)}
+.cui-r .p-btn{color:var(--azul);border-color:rgba(76,143,170,.25)}
+.cui-r .p-btn:hover{background:var(--azul);color:white}
+.mp-wrap{display:flex;justify-content:center}
+.mp-svg{width:100px;height:24px;border-radius:4px;opacity:.55;transition:opacity .2s}
+.mp-svg:hover{opacity:.9}
+
+/* QR FISICO */
+.qr-fis{max-width:860px;margin:0 auto;display:grid;grid-template-columns:160px 1fr;border:1px solid rgba(239,204,148,.2);border-radius:3px;overflow:hidden}
+.qr-fis-l{background:var(--arena);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px}
+.qr-fis-l span{font-size:36px}
+.qr-fis-l p{font-family:var(--mg);font-size:8px;letter-spacing:2px;color:var(--negro);text-align:center;text-transform:uppercase}
+.qr-fis-r{padding:28px;background:rgba(255,255,255,.02)}
+.qr-fis-r h3{font-family:var(--mg);font-size:14px;letter-spacing:2px;color:var(--crema);margin-bottom:8px;text-transform:uppercase}
+.qr-fis-r p{font-size:12px;color:rgba(236,220,197,.45);line-height:1.7;margin-bottom:18px}
+.qr-precios{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.qr-pre{flex:1;min-width:100px;border:1px solid rgba(239,204,148,.18);border-radius:3px;padding:12px}
+.qr-pre .qt{font-size:10px;color:rgba(236,220,197,.45);margin-bottom:5px}
+.qr-pre .qv{font-family:var(--mg);font-size:20px;color:var(--arena)}
+.qr-pre .qv small{font-size:10px;color:rgba(236,220,197,.3);font-family:var(--bd)}
+.btn-qro{background:var(--arena);color:var(--negro);border:none;padding:13px 24px;border-radius:2px;font-family:var(--mg);font-size:9px;letter-spacing:2px;cursor:pointer;transition:all .2s;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.btn-qro:hover{background:var(--crema);transform:translateY(-1px)}
+.pla-note{text-align:center;margin-top:28px;font-family:var(--mg);font-size:8px;letter-spacing:1.5px;color:rgba(236,220,197,.18);text-transform:uppercase}
+
+/* CONTACTO */
+.s-con{background:var(--negro)}
+.s-con .sec-eye{color:var(--teal)}
+.s-con .sec-title{color:var(--crema)}
+.con-grid{display:grid;grid-template-columns:260px 1fr;gap:60px;align-items:start}
+.con-info{display:flex;flex-direction:column;gap:24px}
+.con-item{display:flex;gap:14px}
+.con-ico{width:42px;height:42px;border:1px solid rgba(88,191,188,.18);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:rgba(88,191,188,.04)}
+.con-item h4{font-family:var(--mg);font-size:9px;letter-spacing:2px;color:var(--teal);margin-bottom:3px;text-transform:uppercase}
+.con-item p,.con-item a{font-size:13px;color:rgba(236,220,197,.45);text-decoration:none;transition:color .2s}
+.con-item a:hover{color:var(--teal)}
+.con-form{display:flex;flex-direction:column;gap:13px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-family:var(--mg);font-size:8px;letter-spacing:2px;color:rgba(236,220,197,.3);text-transform:uppercase}
+.fg input,.fg textarea,.fg select{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:2px;padding:12px 14px;color:var(--crema);font-family:var(--bd);font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(88,191,188,.1)}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(236,220,197,.2)}
+.fg select option{background:var(--oscuro)}
+.fg textarea{resize:vertical}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.btn-send{background:var(--teal);color:var(--negro);border:none;padding:15px;border-radius:2px;font-family:var(--mg);font-size:9px;letter-spacing:2.5px;cursor:pointer;transition:all .25s;text-transform:uppercase}
+.btn-send:hover{background:var(--arena);transform:translateY(-1px)}
+.con-ok{background:rgba(88,191,188,.08);border:1px solid rgba(88,191,188,.25);color:var(--teal);padding:13px;border-radius:2px;font-family:var(--mg);font-size:9px;letter-spacing:1.5px;text-align:center;display:none}
+
+/* FOOTER */
+footer{background:#080808;padding:52px 24px 28px;border-top:1px solid rgba(88,191,188,.07)}
+.foot-inner{max-width:1200px;margin:0 auto}
+.foot-top{display:grid;grid-template-columns:180px 1fr auto;gap:48px;align-items:start;margin-bottom:40px}
+.foot-logo img{height:44px;filter:brightness(0) invert(1);margin-bottom:10px}
+.foot-brand{font-family:var(--mg);font-size:8px;letter-spacing:2.5px;color:rgba(236,220,197,.25);text-transform:uppercase;line-height:1.9}
+.foot-links{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 28px}
+.foot-links a{font-family:var(--mg);font-size:8px;letter-spacing:2px;color:rgba(236,220,197,.25);text-decoration:none;text-transform:uppercase;transition:all .2s;padding:3px 0;position:relative}
+.foot-links a:hover{color:var(--teal);padding-left:8px}
+.ig-btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366);color:white;text-decoration:none;padding:12px 22px;border-radius:2px;font-family:var(--mg);font-size:8px;letter-spacing:2px;transition:all .2s;text-transform:uppercase}
+.ig-btn:hover{transform:translateY(-2px);opacity:.9}
+.foot-bot{display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid rgba(255,255,255,.04);font-family:var(--mg);font-size:7px;letter-spacing:1.5px;color:rgba(236,220,197,.18);text-transform:uppercase;flex-wrap:wrap;gap:6px}
+.foot-bot a{color:rgba(236,220,197,.18);text-decoration:none}
+.foot-bot a:hover{color:var(--teal)}
+
+/* MODALS */
+.overlay{display:none;position:fixed;inset:0;background:rgba(13,13,13,.85);z-index:2000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}
+.overlay.on{display:flex;animation:ovIn .25s ease}
+@keyframes ovIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--oscuro);border:1px solid rgba(88,191,188,.12);border-radius:4px;padding:44px 36px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto;position:relative;animation:modalIn .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(.92) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-wide{max-width:660px}
+.modal-adm{max-width:920px}
+.modal-x{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:2px;width:34px;height:34px;cursor:pointer;font-size:14px;color:var(--crema);transition:all .2s}
+.modal-x:hover{background:rgba(88,191,188,.1);color:var(--teal)}
+.modal-logo{text-align:center;margin-bottom:16px}
+.modal-logo img{height:48px;filter:brightness(0) invert(1)}
+.modal-title{font-family:var(--mg);font-size:22px;text-align:center;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;color:var(--crema)}
+.modal-sub{text-align:center;color:rgba(236,220,197,.4);font-size:12px;margin-bottom:22px}
+.btn-google{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:2px;padding:13px;display:flex;align-items:center;justify-content:center;gap:9px;font-family:var(--mg);font-size:9px;letter-spacing:2px;cursor:pointer;transition:all .2s;margin-bottom:18px;color:var(--crema);text-transform:uppercase}
+.btn-google:hover{border-color:var(--teal);background:rgba(88,191,188,.06)}
+.divider{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:rgba(236,220,197,.2);font-size:11px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.06)}
+.mi{width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:2px;padding:11px 14px;color:var(--crema);font-family:var(--bd);font-size:13px;outline:none;transition:border-color .2s;margin-bottom:9px;display:block}
+.mi:focus{border-color:var(--teal);background:rgba(88,191,188,.04)}
+.mi::placeholder{color:rgba(236,220,197,.2)}
+.mi option{background:var(--oscuro)}
+.btn-submit{width:100%;background:var(--teal);color:var(--negro);border:none;padding:13px;border-radius:2px;font-family:var(--mg);font-size:9px;letter-spacing:2.5px;cursor:pointer;transition:all .25s;text-transform:uppercase;margin-top:3px}
+.btn-submit:hover{background:var(--arena)}
+.modal-sw{text-align:center;font-size:12px;color:rgba(236,220,197,.3);margin-top:14px}
+.modal-sw a{color:var(--teal);text-decoration:none}
+
+/* USER PANEL */
+.up-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.up-av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--azul));display:flex;align-items:center;justify-content:center;font-size:22px}
+.up-head h3{font-family:var(--mg);font-size:18px;color:var(--crema);margin-bottom:3px}
+.up-badge{background:rgba(88,191,188,.12);color:var(--teal);font-family:var(--mg);font-size:7px;letter-spacing:2px;padding:2px 9px;border-radius:2px;text-transform:uppercase;border:1px solid rgba(88,191,188,.25)}
+.trial-warn{background:rgba(239,204,148,.08);border:1px solid rgba(239,204,148,.2);border-radius:2px;padding:10px 14px;font-size:12px;margin-bottom:18px;color:var(--arena)}
+.trial-warn a{color:var(--teal);font-weight:700}
+.tabs{display:flex;gap:2px;margin-bottom:20px}
+.tab{padding:9px 18px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);font-family:var(--mg);font-size:8px;letter-spacing:2px;cursor:pointer;transition:all .2s;color:rgba(236,220,197,.4);text-transform:uppercase;border-radius:2px}
+.tab.on{background:var(--teal);color:var(--negro);border-color:var(--teal)}
+.tab:hover:not(.on){border-color:var(--teal);color:var(--teal)}
+.upload h4{font-family:var(--mg);font-size:9px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px;color:rgba(236,220,197,.3)}
+.ph-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:13px}
+.ph-slot{aspect-ratio:1;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.1);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:10px;color:rgba(236,220,197,.2);cursor:pointer;transition:all .2s}
+.ph-slot:hover{border-color:var(--teal);color:var(--teal)}
+.tog-check{display:flex;align-items:center;gap:9px;font-size:12px;cursor:pointer;margin-bottom:13px;color:rgba(236,220,197,.55)}
+
+/* ADMIN */
+.adm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:2px;margin-bottom:28px}
+.adm-stat{background:rgba(88,191,188,.05);border:1px solid rgba(88,191,188,.08);padding:20px;text-align:center;border-radius:2px;transition:all .25s}
+.adm-stat:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.3)}
+.adm-num{font-family:var(--mg);font-size:32px;color:var(--teal);margin-bottom:3px;text-shadow:0 0 20px rgba(88,191,188,.4)}
+.adm-lbl{font-family:var(--mg);font-size:7px;letter-spacing:2px;color:rgba(236,220,197,.3);text-transform:uppercase}
+.adm-tbl-wrap{margin-bottom:28px;overflow-x:auto}
+.adm-tbl-wrap h4{font-family:var(--mg);font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(236,220,197,.25);margin-bottom:13px}
+.adm-tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}
+.adm-tbl th{text-align:left;padding:9px 13px;background:rgba(255,255,255,.02);font-family:var(--mg);font-size:7px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(236,220,197,.25)}
+.adm-tbl td{padding:11px 13px;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(236,220,197,.65)}
+.pt{padding:2px 8px;border-radius:2px;font-family:var(--mg);font-size:7px;letter-spacing:1px;text-transform:uppercase}
+.pt.m{background:rgba(88,191,188,.1);color:var(--teal)}
+.pt.h{background:rgba(239,204,148,.1);color:var(--arena)}
+.pt.c{background:rgba(76,143,170,.12);color:var(--azul)}
+.st-a{color:#2ecc71;font-family:var(--mg);font-size:8px;letter-spacing:1px}
+.st-t{color:var(--arena);font-family:var(--mg);font-size:8px;letter-spacing:1px}
+.adm-btn{background:rgba(88,191,188,.08);color:var(--teal);border:1px solid rgba(88,191,188,.18);padding:4px 11px;border-radius:2px;font-family:var(--mg);font-size:7px;letter-spacing:1px;cursor:pointer;transition:all .2s;text-transform:uppercase}
+.adm-btn:hover{background:var(--teal);color:var(--negro)}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:flex;align-items:center;gap:13px;font-family:var(--mg);font-size:8px;letter-spacing:1px;color:rgba(236,220,197,.4);text-transform:uppercase}
+.bar-row span{width:72px;text-align:right;flex-shrink:0}
+.bar-wrap{flex:1;background:rgba(255,255,255,.04);border-radius:1px;height:26px;overflow:hidden}
+.bar{height:100%;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-size:9px;transition:width 1.2s ease}
+.bar.bm{background:var(--teal);color:var(--negro)}
+.bar.bh{background:var(--arena);color:var(--negro)}
+.bar.bc{background:var(--azul);color:white}
+
+/* BUILT WITH */
+.bwc{position:fixed;bottom:20px;right:20px;z-index:500;background:rgba(10,10,10,.9);border:1px solid rgba(88,191,188,.2);border-radius:50px;padding:7px 14px;display:flex;align-items:center;gap:7px;font-family:var(--mg);font-size:8px;letter-spacing:1.5px;color:rgba(236,220,197,.4);text-transform:uppercase;text-decoration:none;backdrop-filter:blur(12px);transition:all .3s}
+.bwc:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
+.bwc-dot{width:5px;height:5px;border-radius:50%;background:var(--teal);animation:dotPulse 2s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.6}}
+
+/* PARTICLES */
+#pcv{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .demo-grid{grid-template-columns:1fr}
+  .demo-aside{flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .con-grid{grid-template-columns:1fr}
+  .con-info{display:none}
+  .foot-top{grid-template-columns:1fr;gap:24px}
+  .p-row{grid-template-columns:50px 1fr}
+  .p-price{display:none}
+  .qr-fis{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:66px;left:0;right:0;background:rgba(13,13,13,.98);padding:22px;gap:18px;z-index:999}
+  .burger{display:flex}
+  .sec{padding:72px 20px}
+  .sec-header{grid-template-columns:1fr}
+  .sal-grid{grid-template-columns:1fr}
+  .ph-grid{grid-template-columns:repeat(3,1fr)}
+  .tabs{flex-wrap:wrap}
+  .adm-stats{grid-template-columns:1fr 1fr}
+  .fr{grid-template-columns:1fr}
+  .hero-cards{flex-direction:column;gap:2px}
+}
+@media(max-width:480px){
+  .feat-grid{grid-template-columns:1fr}
+  .foot-links{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- BADGE -->
+<a href="https://claude.ai" target="_blank" class="bwc">
+  <div class="bwc-dot"></div>Built with Claude
+</a>
+
+<!-- PARTICLES -->
+<!-- particles disabled -->
+
+<!-- NAVBAR -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <img src="logo.png" alt="CDV" onerror="this.style.display='none'">
+      <div class="nav-logo-txt">CÓDIGO DE VIDA<span>MI</span></div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#memorias">Memorias</a>
+      <a href="#huellas">Huellas</a>
+      <a href="#cuidados">Cuidados</a>
+      <a href="#planes">Planes</a>
+      <a href="#contacto">Contacto</a>
+      <button class="nav-btn" onclick="openLogin()">Ingresar</button>
+    </div>
+    <button class="burger" id="burger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <img src="logo.png" class="hero-logo-img" alt="Logo" onerror="this.style.display='none'">
+    <div class="hero-eye">Tecnología QR · Identidad · Vida</div>
+    <h1 class="hero-title">CÓDIGO<span class="line2">DE VIDA</span></h1>
+    <p class="hero-sub">Guardá lo que sos. Protegé lo que amás.<br>Tres soluciones con QR para las cosas que importan.</p>
+    <div class="hero-btns">
+      <button class="btn-p" onclick="goTo('planes')">VER PLANES</button>
+      <button class="btn-s" onclick="goTo('memorias')">EXPLORAR</button>
+    </div>
+    <div class="hero-cards">
+      <div class="h-card mem" onclick="goTo('memorias')">
+        <span class="h-card-lbl">Memorias</span>
+        <span class="h-card-ico">🕊️</span>
+        <div class="h-card-name">Recuerdos</div>
+      </div>
+      <div class="h-card hue" onclick="goTo('huellas')">
+        <span class="h-card-lbl">Huellas</span>
+        <span class="h-card-ico">🐾</span>
+        <div class="h-card-name">Mascotas</div>
+      </div>
+      <div class="h-card cui" onclick="goTo('cuidados')">
+        <span class="h-card-lbl">Cuidados</span>
+        <span class="h-card-ico">❤️</span>
+        <div class="h-card-name">Salud</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint" onclick="goTo('memorias')">
+    <div class="scroll-mouse"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MEMORIAS -->
+<section class="sec s-mem" id="memorias">
+  <div class="container">
+    <div class="sec-header">
+      <div>
+        <span class="sec-eye" style="color:var(--teal)">Memorias · 01</span>
+        <h2 class="sec-title">MI CÓDIGO<br><span>DE MEMORIAS</span></h2>
+        <p class="sec-desc">Un espacio eterno para quien ya no está. QR para cripta o lápida. Historia, fotos y mensajes de quienes los aman.</p>
+      </div>
+      <button class="sec-cta" onclick="openLogin('memorias')">CREAR MEMORIA</button>
+    </div>
+    <div class="feat-grid">
+      <div class="feat"><span class="feat-ico">📷</span><h3>Galería</h3><p>Hasta 10 fotos que cuenten su historia.</p></div>
+      <div class="feat"><span class="feat-ico">📖</span><h3>Biografía</h3><p>Una historia de vida emotiva y única.</p></div>
+      <div class="feat"><span class="feat-ico">💬</span><h3>Mensajes</h3><p>Familiares dejan mensajes de amor.</p></div>
+      <div class="feat"><span class="feat-ico">📲</span><h3>QR imprimible</h3><p>Para colocar en el lugar sagrado.</p></div>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-card">
+        <div class="mem-card">
+          <div class="mem-head">
+            <div class="mem-av">👤</div>
+            <div>
+              <div class="mem-name">María Elena Rodríguez</div>
+              <div class="mem-dates">1942 — 2023</div>
+            </div>
+          </div>
+          <p class="mem-bio">"Mamá, tu amor fue el hogar más cálido que conocimos. Gracias por cada abrazo, cada consejo, cada tarde de mate..."</p>
+          <div class="mem-photos">
+            <div class="mem-ph">🌸</div><div class="mem-ph">🌟</div>
+            <div class="mem-ph">🎂</div><div class="mem-ph">🌺</div><div class="mem-ph">💐</div>
+          </div>
+          <div class="com-title">Mensajes de amor</div>
+          <div class="com-bub"><strong>Carlos</strong><p>Te extraño tanto, mamá. Cada domingo siento tu ausencia.</p><button class="edt">✏️</button></div>
+          <div class="com-bub"><strong>Ana Sofía</strong><p>Abuela, gracias por enseñarme a amar sin límites 🌹</p><button class="edt">✏️</button></div>
+          <div class="com-form">
+            <input class="comment-input-name" placeholder="Tu nombre...">
+            <textarea class="comment-input" rows="2" placeholder="Dejá tu mensaje..."></textarea>
+            <button class="btn-com" onclick="addComment()">ENVIAR MENSAJE 💌</button>
+          </div>
+        </div>
+      </div>
+      <div class="demo-aside">
+        <div class="qr-box">
+          <svg viewBox="0 0 100 100" fill="none" width="110" height="110">
+            <rect x="5" y="5" width="35" height="35" rx="2" fill="#58BFBC" opacity=".9"/>
+            <rect x="10" y="10" width="25" height="25" rx="1" fill="#0d0d0d"/>
+            <rect x="15" y="15" width="15" height="15" fill="#58BFBC"/>
+            <rect x="60" y="5" width="35" height="35" rx="2" fill="#58BFBC" opacity=".9"/>
+            <rect x="65" y="10" width="25" height="25" rx="1" fill="#0d0d0d"/>
+            <rect x="70" y="15" width="15" height="15" fill="#58BFBC"/>
+            <rect x="5" y="60" width="35" height="35" rx="2" fill="#58BFBC" opacity=".9"/>
+            <rect x="10" y="65" width="25" height="25" rx="1" fill="#0d0d0d"/>
+            <rect x="15" y="70" width="15" height="15" fill="#58BFBC"/>
+            <rect x="50" y="50" width="8" height="8" fill="#58BFBC" opacity=".8"/>
+            <rect x="62" y="50" width="8" height="8" fill="#58BFBC" opacity=".5"/>
+            <rect x="74" y="50" width="8" height="8" fill="#58BFBC" opacity=".8"/>
+            <rect x="86" y="50" width="8" height="8" fill="#58BFBC" opacity=".4"/>
+            <rect x="50" y="62" width="8" height="8" fill="#58BFBC" opacity=".6"/>
+            <rect x="74" y="62" width="8" height="8" fill="#58BFBC" opacity=".8"/>
+            <rect x="62" y="74" width="8" height="8" fill="#58BFBC" opacity=".4"/>
+            <rect x="50" y="86" width="8" height="8" fill="#58BFBC" opacity=".8"/>
+            <rect x="74" y="86" width="8" height="8" fill="#58BFBC" opacity=".4"/>
+          </svg>
+          <span class="qr-lbl">QR Memorial</span>
+        </div>
+        <button class="btn-dl" onclick="showToast('📲 Generando QR...')">⬇ DESCARGAR QR</button>
+        <button class="btn-sec" onclick="openLogin('memorias')">CREAR MI MEMORIA</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HUELLAS -->
+<section class="sec s-hue" id="huellas">
+  <div class="container">
+    <div class="sec-header">
+      <div>
+        <span class="sec-eye" style="color:rgba(28,28,28,.45)">Huellas · 02</span>
+        <h2 class="sec-title" style="color:#1C1C1C">MI CÓDIGO<br><span>DE HUELLAS</span></h2>
+        <p class="sec-desc">Porque ellos también son familia. QR para el collar. Si se pierde, quien la encuentre sabe cómo contactarte.</p>
+      </div>
+      <button class="sec-cta" onclick="openLogin('huellas')">REGISTRAR HUELLA</button>
+    </div>
+    <div class="feat-grid">
+      <div class="feat"><span class="feat-ico">🐶</span><h3>Foto</h3><p>Identificación visual clara y rápida.</p></div>
+      <div class="feat"><span class="feat-ico">📝</span><h3>Datos</h3><p>Nombre, raza, edad y descripción.</p></div>
+      <div class="feat"><span class="feat-ico">📞</span><h3>Contacto</h3><p>Teléfono y dirección para avisarte.</p></div>
+      <div class="feat"><span class="feat-ico">🏷️</span><h3>QR Collar</h3><p>Tamaño optimizado para el tag.</p></div>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-card">
+        <div class="pet-card">
+          <div class="pet-av">🐕</div>
+          <div class="pet-name">Bono</div>
+          <div class="pet-breed">GOLDEN RETRIEVER · 3 AÑOS</div>
+          <p class="pet-desc">Muy amigable y juguetón. No muerde. Si me encontrás, por favor avisá a mi familia 🧡</p>
+          <div class="pet-contacts">
+            <div class="pet-ci">📞 +54 11 1234-5678</div>
+            <div class="pet-ci">📍 Palermo, CABA</div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-aside">
+        <div class="qr-box" style="background:rgba(0,0,0,.08);border-color:rgba(0,0,0,.12)">
+          <svg viewBox="0 0 100 100" fill="none" width="110" height="110">
+            <rect x="5" y="5" width="35" height="35" rx="2" fill="#EFCC94" opacity=".9"/>
+            <rect x="10" y="10" width="25" height="25" rx="1" fill="#1C1C1C"/>
+            <rect x="15" y="15" width="15" height="15" fill="#EFCC94"/>
+            <rect x="60" y="5" width="35" height="35" rx="2" fill="#EFCC94" opacity=".9"/>
+            <rect x="65" y="10" width="25" height="25" rx="1" fill="#1C1C1C"/>
+            <rect x="70" y="15" width="15" height="15" fill="#EFCC94"/>
+            <rect x="5" y="60" width="35" height="35" rx="2" fill="#EFCC94" opacity=".9"/>
+            <rect x="10" y="65" width="25" height="25" rx="1" fill="#1C1C1C"/>
+            <rect x="15" y="70" width="15" height="15" fill="#EFCC94"/>
+            <rect x="50" y="50" width="8" height="8" fill="#EFCC94" opacity=".8"/>
+            <rect x="62" y="50" width="8" height="8" fill="#EFCC94" opacity=".5"/>
+            <rect x="74" y="50" width="8" height="8" fill="#EFCC94" opacity=".8"/>
+            <rect x="50" y="62" width="8" height="8" fill="#EFCC94" opacity=".6"/>
+            <rect x="74" y="62" width="8" height="8" fill="#EFCC94" opacity=".8"/>
+            <rect x="62" y="74" width="8" height="8" fill="#EFCC94" opacity=".4"/>
+            <rect x="50" y="86" width="8" height="8" fill="#EFCC94" opacity=".8"/>
+          </svg>
+          <span class="qr-lbl" style="color:rgba(28,28,28,.4)">QR Collar</span>
+        </div>
+        <button class="btn-dl" style="background:rgba(0,0,0,.1);color:#1C1C1C;border:none;font-family:var(--mg);font-size:9px;letter-spacing:2px;border-radius:2px;cursor:pointer;text-transform:uppercase;padding:11px" onclick="showToast('📲 Generando QR...')">⬇ DESCARGAR QR</button>
+        <button class="btn-sec" onclick="openLogin('huellas')" style="background:var(--negro);color:var(--arena)">REGISTRAR HUELLA</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUIDADOS -->
+<section class="sec s-cui" id="cuidados">
+  <div class="container">
+    <div class="sec-header">
+      <div>
+        <span class="sec-eye">Cuidados · 03</span>
+        <h2 class="sec-title">MI CÓDIGO<br><span>DE CUIDADOS</span></h2>
+        <p class="sec-desc">Tu info médica siempre disponible. QR en la pulsera puede salvar tu vida. Alergias, condiciones, contacto de emergencia y botón 911.</p>
+      </div>
+      <button class="sec-cta" onclick="openLogin('cuidados')">CREAR CUIDADOS</button>
+    </div>
+    <div class="feat-grid">
+      <div class="feat"><span class="feat-ico">🩸</span><h3>Grupo sanguíneo</h3><p>Datos críticos visibles al instante.</p></div>
+      <div class="feat"><span class="feat-ico">⚠️</span><h3>Alergias</h3><p>Condiciones médicas importantes.</p></div>
+      <div class="feat"><span class="feat-ico">📱</span><h3>WhatsApp GPS</h3><p>Alerta automática con ubicación real.</p></div>
+      <div class="feat"><span class="feat-ico">🚨</span><h3>Botón 911</h3><p>Llamada directa a emergencias.</p></div>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-card">
+        <div class="sal-card">
+          <div class="sal-head">
+            <div class="sal-av">👤</div>
+            <div>
+              <div class="sal-name">Laura Gómez</div>
+              <div class="sal-dni">DNI 30.123.456</div>
+              <span class="blood">A+</span>
+            </div>
+          </div>
+          <div class="sal-grid">
+            <div class="sal-item danger"><span class="lbl">⚠️ Alergias</span><span class="val">Penicilina, Mariscos</span></div>
+            <div class="sal-item"><span class="lbl">🏥 Condición</span><span class="val">Diabetes Tipo 2</span></div>
+            <div class="sal-item"><span class="lbl">💊 Medicación</span><span class="val">Metformina 850mg</span></div>
+            <div class="sal-item"><span class="lbl">📞 Emergencia</span><span class="val">Pedro · 11 9876-5432</span></div>
+          </div>
+          <div class="emerg">
+            <button class="btn-911" onclick="window.location.href='tel:911'">🚨 LLAMAR 911</button>
+            <button class="btn-wa" onclick="sendWhatsAppAlert()">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              ALERTA + GPS
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="demo-aside">
+        <div class="qr-box">
+          <svg viewBox="0 0 100 100" fill="none" width="110" height="110">
+            <rect x="5" y="5" width="35" height="35" rx="2" fill="#4C8FAA" opacity=".9"/>
+            <rect x="10" y="10" width="25" height="25" rx="1" fill="#111"/>
+            <rect x="15" y="15" width="15" height="15" fill="#4C8FAA"/>
+            <rect x="60" y="5" width="35" height="35" rx="2" fill="#4C8FAA" opacity=".9"/>
+            <rect x="65" y="10" width="25" height="25" rx="1" fill="#111"/>
+            <rect x="70" y="15" width="15" height="15" fill="#4C8FAA"/>
+            <rect x="5" y="60" width="35" height="35" rx="2" fill="#4C8FAA" opacity=".9"/>
+            <rect x="10" y="65" width="25" height="25" rx="1" fill="#111"/>
+            <rect x="15" y="70" width="15" height="15" fill="#4C8FAA"/>
+            <rect x="50" y="50" width="8" height="8" fill="#4C8FAA" opacity=".8"/>
+            <rect x="62" y="50" width="8" height="8" fill="#EFCC94" opacity=".6"/>
+            <rect x="74" y="50" width="8" height="8" fill="#4C8FAA" opacity=".8"/>
+            <rect x="50" y="62" width="8" height="8" fill="#EFCC94" opacity=".5"/>
+            <rect x="74" y="62" width="8" height="8" fill="#4C8FAA" opacity=".8"/>
+            <rect x="62" y="74" width="8" height="8" fill="#4C8FAA" opacity=".4"/>
+            <rect x="50" y="86" width="8" height="8" fill="#4C8FAA" opacity=".8"/>
+          </svg>
+          <span class="qr-lbl">QR Pulsera</span>
+        </div>
+        <button class="btn-dl" onclick="showToast('📲 Generando QR...')">⬇ DESCARGAR QR</button>
+        <button class="btn-sec" onclick="openLogin('cuidados')">CREAR MIS CUIDADOS</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section class="sec s-pla" id="planes">
+  <div class="container">
+    <span class="sec-eye">Planes</span>
+    <h2 class="sec-title" style="margin-bottom:8px">ELEGI TU<br><span>PLAN</span></h2>
+    <p class="sec-desc">Un plan por sección. Todo incluido. 7 días de prueba gratuita sin tarjeta.</p>
+    <div class="toggle-wrap">
+      <span class="tog-lbl on" id="lblM">MENSUAL</span>
+      <button class="tog-btn" id="togBtn" onclick="toggleBilling()"><span class="tog-knob"></span></button>
+      <span class="tog-lbl" id="lblA">ANUAL <span class="anual-chip">2 MESES GRATIS</span></span>
+    </div>
+    <div class="planes-stack">
+      <div class="p-row mem-r" onclick="openLogin('memorias')">
+        <div class="p-ico">🕊️</div>
+        <div class="p-body">
+          <div class="p-name">Mi Código de Memorias</div>
+          <div class="p-desc">Memorial digital con QR para cripta o lápida.</div>
+          <div class="p-chips">
+            <span class="chip">Perfiles ilimitados</span><span class="chip">10 fotos</span>
+            <span class="chip">Comentarios</span><span class="chip">QR HD</span>
+            <span class="chip">Moderar</span><span class="chip">Soporte</span>
+          </div>
+        </div>
+        <div class="p-price">
+          <div class="p-trial">7 DIAS GRATIS</div>
+          <div class="p-num"><span class="p-sym">$</span><span class="amount" data-m="6.500" data-a="5.417">6.500</span></div>
+          <div class="p-per">/mes · <span class="pper">MENSUAL</span></div>
+          <button class="p-btn">EMPEZAR</button>
+          <div class="mp-wrap"><svg class="mp-svg" viewBox="0 0 200 48"><rect width="200" height="48" rx="8" fill="#009EE3"/><text x="16" y="20" font-family="Arial" font-weight="bold" font-size="11" fill="white">mercado</text><text x="16" y="35" font-family="Arial" font-weight="bold" font-size="13" fill="white">pago</text><circle cx="170" cy="24" r="16" fill="white" opacity=".2"/><text x="162" y="29" font-family="Arial" font-weight="bold" font-size="16" fill="white">$</text></svg></div>
+        </div>
+      </div>
+      <div class="p-row hue-r" onclick="openLogin('huellas')">
+        <div class="p-ico">🐾</div>
+        <div class="p-body">
+          <div class="p-name">Mi Código de Huellas</div>
+          <div class="p-desc">QR para el collar de tu mascota.</div>
+          <div class="p-chips">
+            <span class="chip">Mascotas ilimitadas</span><span class="chip">Foto + datos</span>
+            <span class="chip">QR collar</span><span class="chip">Alerta escaneo</span>
+            <span class="chip">Actualización libre</span><span class="chip">Soporte</span>
+          </div>
+        </div>
+        <div class="p-price">
+          <div class="p-trial">7 DIAS GRATIS</div>
+          <div class="p-num"><span class="p-sym" style="color:var(--arena)">$</span><span class="amount" data-m="4.500" data-a="3.750">4.500</span></div>
+          <div class="p-per">/mes · <span class="pper">MENSUAL</span></div>
+          <button class="p-btn">EMPEZAR</button>
+          <div class="mp-wrap"><svg class="mp-svg" viewBox="0 0 200 48"><rect width="200" height="48" rx="8" fill="#009EE3"/><text x="16" y="20" font-family="Arial" font-weight="bold" font-size="11" fill="white">mercado</text><text x="16" y="35" font-family="Arial" font-weight="bold" font-size="13" fill="white">pago</text><circle cx="170" cy="24" r="16" fill="white" opacity=".2"/><text x="162" y="29" font-family="Arial" font-weight="bold" font-size="16" fill="white">$</text></svg></div>
+        </div>
+      </div>
+      <div class="p-row cui-r" onclick="openLogin('cuidados')">
+        <div class="p-ico">❤️</div>
+        <div class="p-body">
+          <div class="p-name">Mi Código de Cuidados</div>
+          <div class="p-desc">QR médico para pulsera con datos críticos y alertas.</div>
+          <div class="p-chips">
+            <span class="chip">Perfil médico</span><span class="chip">Botón 911</span>
+            <span class="chip">WhatsApp GPS</span><span class="chip">QR pulsera</span>
+            <span class="chip">Datos ilimitados</span><span class="chip">Soporte</span>
+          </div>
+        </div>
+        <div class="p-price">
+          <div class="p-trial">7 DIAS GRATIS</div>
+          <div class="p-num"><span class="p-sym" style="color:var(--arena)">$</span><span class="amount" data-m="5.500" data-a="4.583">5.500</span></div>
+          <div class="p-per">/mes · <span class="pper">MENSUAL</span></div>
+          <button class="p-btn">EMPEZAR</button>
+          <div class="mp-wrap"><svg class="mp-svg" viewBox="0 0 200 48"><rect width="200" height="48" rx="8" fill="#009EE3"/><text x="16" y="20" font-family="Arial" font-weight="bold" font-size="11" fill="white">mercado</text><text x="16" y="35" font-family="Arial" font-weight="bold" font-size="13" fill="white">pago</text><circle cx="170" cy="24" r="16" fill="white" opacity=".2"/><text x="162" y="29" font-family="Arial" font-weight="bold" font-size="16" fill="white">$</text></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="qr-fis">
+      <div class="qr-fis-l"><span>🖨️</span><p>QR<br>Impreso<br>Físico</p></div>
+      <div class="qr-fis-r">
+        <h3>Pago único · Sin suscripción</h3>
+        <p>El QR físico se abona una sola vez. Si lo perdés, lo pedís de nuevo al mismo precio.</p>
+        <div class="qr-precios">
+          <div class="qr-pre"><div class="qt">🕊️ Placa cripta</div><div class="qv">$8.500 <small>c/u</small></div></div>
+          <div class="qr-pre"><div class="qt">🐾 Tag collar</div><div class="qv">$3.500 <small>c/u</small></div></div>
+          <div class="qr-pre"><div class="qt">❤️ Pulsera médica</div><div class="qv">$4.500 <small>c/u</small></div></div>
+        </div>
+        <button class="btn-qro" onclick="openLogin('qr-fisico')">
+          <svg viewBox="0 0 200 48" width="80" height="19" style="border-radius:3px"><rect width="200" height="48" rx="8" fill="#009EE3"/><text x="16" y="20" font-family="Arial" font-weight="bold" font-size="11" fill="white">mercado</text><text x="16" y="35" font-family="Arial" font-weight="bold" font-size="13" fill="white">pago</text><circle cx="170" cy="24" r="16" fill="white" opacity=".2"/><text x="162" y="29" font-family="Arial" font-weight="bold" font-size="16" fill="white">$</text></svg>
+          PEDIR QR IMPRESO
+        </button>
+      </div>
+    </div>
+    <p class="pla-note">Precios en pesos argentinos · Pago seguro vía Mercado Pago · Aviso 3 días antes del vencimiento</p>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="sec s-con" id="contacto">
+  <div class="container">
+    <span class="sec-eye">Contacto</span>
+    <h2 class="sec-title" style="margin-bottom:48px">HABLEMOS</h2>
+    <div class="con-grid">
+      <div class="con-info">
+        <div class="con-item"><div class="con-ico">📸</div><div><h4>Instagram</h4><a href="https://instagram.com/micodigodevidaok" target="_blank">@micodigodevidaok</a></div></div>
+        <div class="con-item"><div class="con-ico">✉️</div><div><h4>Email</h4><p>Tu consulta llega directo a nuestro equipo</p></div></div>
+        <div class="con-item"><div class="con-ico">⏰</div><div><h4>Horario</h4><p>Lun–Vie · 9:00 — 18:00</p></div></div>
+      </div>
+      <form class="con-form" id="conForm" onsubmit="sendContact(event)">
+        <div class="fr">
+          <div class="fg"><label>Nombre *</label><input type="text" id="cNom" required placeholder="Tu nombre"></div>
+          <div class="fg"><label>Email *</label><input type="email" id="cMail" required placeholder="tu@email.com"></div>
+        </div>
+        <div class="fg">
+          <label>Asunto *</label>
+          <select id="cAsun" required class="mi">
+            <option value="">Seleccioná un asunto</option>
+            <option>Consulta sobre Memorias</option>
+            <option>Consulta sobre Huellas</option>
+            <option>Consulta sobre Cuidados</option>
+            <option>Consulta sobre Planes</option>
+            <option>QR Impreso Físico</option>
+            <option>Soporte Técnico</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="fg"><label>Mensaje *</label><textarea id="cMsg" required placeholder="Contanos en qué podemos ayudarte..." rows="5"></textarea></div>
+        <button type="submit" class="btn-send">ENVIAR MENSAJE →</button>
+        <div class="con-ok" id="conOk">✅ MENSAJE ENVIADO — TE CONTACTAMOS PRONTO</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div>
+        <div class="foot-logo"><img src="logo.png" alt="CDV" onerror="this.style.display='none'"></div>
+        <div class="foot-brand">CÓDIGO DE VIDA<br>Memorias · Huellas · Cuidados<br>© 2025</div>
+      </div>
+      <div class="foot-links">
+        <a href="#memorias">Memorias</a><a href="#huellas">Huellas</a><a href="#cuidados">Cuidados</a>
+        <a href="#planes">Planes</a><a href="#contacto">Contacto</a><a href="#" onclick="openAdmin()">Admin</a>
+      </div>
+      <a href="https://instagram.com/micodigodevidaok" target="_blank" class="ig-btn">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @MICODIGODEVIDAOK
+      </a>
+    </div>
+    <div class="foot-bot">
+      <span>MI CÓDIGO DE VIDA · TODOS LOS DERECHOS RESERVADOS</span>
+      <span>SUPABASE · NETLIFY · MERCADO PAGO</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL LOGIN -->
+<div class="overlay" id="loginModal" onclick="closeModal('loginModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-x" onclick="closeModal('loginModal')">✕</button>
+    <div class="modal-logo"><img src="logo.png" alt="Logo" onerror="this.style.opacity=0"></div>
+    <h2 class="modal-title">BIENVENIDO</h2>
+    <p class="modal-sub">Ingresá con tu email o Google</p>
+    <div id="loginSec">
+      <button class="btn-google" onclick="loginWithGoogle()">
+        <svg viewBox="0 0 24 24" width="17" height="17"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        CONTINUAR CON GOOGLE
+      </button>
+      <div class="divider"><span>o</span></div>
+      <input type="email" id="lEmail" placeholder="tu@email.com" class="mi">
+      <input type="password" id="lPass" placeholder="Contraseña" class="mi">
+      <button class="btn-submit" onclick="loginWithEmail()">INGRESAR</button>
+      <p class="modal-sw">¿No tenés cuenta? <a href="#" onclick="switchToRegister()">Registrate gratis</a></p>
+    </div>
+    <div id="regSec" style="display:none">
+      <input type="text" id="rNom" placeholder="Nombre completo" class="mi">
+      <input type="email" id="rMail" placeholder="tu@email.com" class="mi">
+      <input type="password" id="rPass" placeholder="Contraseña" class="mi">
+      <button class="btn-submit" onclick="registerUser()">CREAR CUENTA GRATIS</button>
+      <p class="modal-sw">¿Ya tenés cuenta? <a href="#" onclick="switchToLogin()">Ingresá</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL USUARIO -->
+<div class="overlay" id="userModal" onclick="closeModal('userModal')">
+  <div class="modal modal-wide" onclick="event.stopPropagation()">
+    <button class="modal-x" onclick="closeModal('userModal')">✕</button>
+    <div class="up-head">
+      <div class="up-av">👤</div>
+      <div><h3 id="uName">Usuario</h3><span class="up-badge" id="uBadge">Plan Activo</span></div>
+    </div>
+    <div class="trial-warn" id="trialWarn">⚠️ Tu prueba gratuita vence en <strong>5 días</strong>. <a href="#planes">Activá tu plan →</a></div>
+    <div class="tabs">
+      <button class="tab on" onclick="showTab('t-mem')">🕊️ Memorias</button>
+      <button class="tab" onclick="showTab('t-hue')">🐾 Huellas</button>
+      <button class="tab" onclick="showTab('t-cui')">❤️ Cuidados</button>
+    </div>
+    <div id="t-mem" class="upload">
+      <h4>Crear Memoria</h4>
+      <input type="text" placeholder="Nombre del ser querido" class="mi">
+      <input type="text" placeholder="Fechas (ej: 1942 — 2023)" class="mi">
+      <textarea placeholder="Historia de vida..." class="mi" rows="3"></textarea>
+      <div class="ph-grid"><div class="ph-slot">+F1</div><div class="ph-slot">+F2</div><div class="ph-slot">+F3</div><div class="ph-slot">+F4</div><div class="ph-slot">+F5</div></div>
+      <button class="btn-submit">GUARDAR Y GENERAR QR</button>
+    </div>
+    <div id="t-hue" class="upload" style="display:none">
+      <h4>Registrar Huella</h4>
+      <input type="text" placeholder="Nombre de la mascota" class="mi">
+      <input type="text" placeholder="Raza y edad" class="mi">
+      <textarea placeholder="Descripción breve..." class="mi" rows="2"></textarea>
+      <input type="text" placeholder="Número de contacto" class="mi">
+      <input type="text" placeholder="Dirección (opcional)" class="mi">
+      <div class="ph-grid" style="grid-template-columns:repeat(3,1fr)"><div class="ph-slot" style="aspect-ratio:1">+ Foto</div></div>
+      <button class="btn-submit" style="background:var(--arena);color:var(--negro)">GUARDAR Y GENERAR QR</button>
+    </div>
+    <div id="t-cui" class="upload" style="display:none">
+      <h4>Mi Perfil de Cuidados</h4>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+        <input type="text" placeholder="Nombre completo" class="mi" style="margin:0">
+        <input type="text" placeholder="DNI" class="mi" style="margin:0">
+      </div>
+      <select class="mi" style="margin-top:9px"><option>Grupo sanguíneo...</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+      <input type="text" placeholder="Condición / Enfermedad" class="mi">
+      <input type="text" placeholder="Alergias" class="mi">
+      <input type="text" placeholder="Medicación habitual" class="mi">
+      <input type="text" placeholder="Nombre contacto emergencia" class="mi">
+      <input type="tel" placeholder="Teléfono emergencia" class="mi">
+      <label class="tog-check"><input type="checkbox"> Activar alerta WhatsApp con ubicación GPS</label>
+      <button class="btn-submit" style="background:var(--azul)">GUARDAR Y GENERAR QR</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ADMIN -->
+<div class="overlay" id="adminModal" onclick="closeModal('adminModal')">
+  <div class="modal modal-adm" onclick="event.stopPropagation()">
+    <button class="modal-x" onclick="closeModal('adminModal')">✕</button>
+    <h2 class="modal-title" style="text-align:left;margin-bottom:20px">PANEL ADMIN</h2>
+    <div id="admLogin">
+      <input type="password" id="admPass" placeholder="Contraseña admin" class="mi">
+      <button class="btn-submit" onclick="adminLogin()">INGRESAR</button>
+    </div>
+    <div id="admDash" style="display:none">
+      <div class="adm-stats">
+        <div class="adm-stat"><div class="adm-num">47</div><div class="adm-lbl">Usuarios</div></div>
+        <div class="adm-stat"><div class="adm-num">38</div><div class="adm-lbl">Activos</div></div>
+        <div class="adm-stat"><div class="adm-num">9</div><div class="adm-lbl">En prueba</div></div>
+        <div class="adm-stat"><div class="adm-num" style="font-size:22px">$285K</div><div class="adm-lbl">Ingresos mes</div></div>
+      </div>
+      <div class="adm-tbl-wrap">
+        <h4>USUARIOS Y PAGOS</h4>
+        <table class="adm-tbl">
+          <thead><tr><th>Usuario</th><th>Plan</th><th>Estado</th><th>Pago</th><th>Vence</th><th>Acción</th></tr></thead>
+          <tbody>
+            <tr><td>maria@gmail.com</td><td><span class="pt m">Memorias</span></td><td><span class="st-a">ACTIVO</span></td><td>10/05/25</td><td>10/06/25</td><td><button class="adm-btn">Editar</button></td></tr>
+            <tr><td>carlos@gmail.com</td><td><span class="pt h">Huellas</span></td><td><span class="st-t">PRUEBA</span></td><td>—</td><td>17/05/25</td><td><button class="adm-btn">Editar</button></td></tr>
+            <tr><td>laura@gmail.com</td><td><span class="pt c">Cuidados</span></td><td><span class="st-a">ACTIVO</span></td><td>01/05/25</td><td>01/06/25</td><td><button class="adm-btn">Editar</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4 style="font-family:var(--mg);font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(236,220,197,.25);margin-bottom:13px">DISTRIBUCIÓN</h4>
+      <div class="bars">
+        <div class="bar-row"><span>Memorias</span><div class="bar-wrap"><div class="bar bm" style="width:40%">40%</div></div></div>
+        <div class="bar-row"><span>Huellas</span><div class="bar-wrap"><div class="bar bh" style="width:35%">35%</div></div></div>
+        <div class="bar-row"><span>Cuidados</span><div class="bar-wrap"><div class="bar bc" style="width:25%">25%</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>// iOS Safari NodeList forEach polyfill
+if(typeof NodeList !== 'undefined' && NodeList.prototype && !NodeList.prototype.forEach) {
+  NodeList.prototype.forEach = Array.prototype.forEach;
+}
+
+// ---
+var SUPABASE_URL = 'TU_URL_AQUI';
+var SUPABASE_KEY = 'TU_ANON_KEY_AQUI';
+var currentUser = null;
+var isAnual = false;
+var activeSection = 'memorias';
+var comments = [
+  {id:1, name:'Carlos', text:'Te extrano tanto, mama. Cada domingo siento tu ausencia.'},
+  {id:2, name:'Ana Sofia', text:'Abuela, gracias por ensenarme a amar sin limites '}
+];
+
+// ---
+
+
+// ---
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+window.addEventListener('scroll', function() {
+  var n = document.getElementById('nav');
+  if (n) n.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ---
+function goTo(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var top = el.getBoundingClientRect().top + window.pageYOffset - 66;
+  window.scrollTo({top: top, behavior: 'smooth'});
+  document.getElementById('navLinks').classList.remove('open');
+}
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      var id = a.getAttribute('href').replace('#','');
+      var el = document.getElementById(id);
+      if (el) { e.preventDefault(); goTo(id); }
+    });
+  });
+});
+
+// ---
+function openLogin(sec) {
+  if (currentUser) { openUserPanel(sec); return; }
+  if (sec) activeSection = sec;
+  document.getElementById('loginModal').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('on');
+  document.body.style.overflow = '';
+}
+function openUserPanel(sec) {
+  if (sec) { activeSection = sec; showTab('t-'+sec.substring(0,3)); }
+  document.getElementById('uName').textContent = currentUser.name;
+  document.getElementById('uBadge').textContent = currentUser.plan || 'Plan Activo';
+  document.getElementById('userModal').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function openAdmin() {
+  document.getElementById('adminModal').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    ['loginModal','userModal','adminModal'].forEach(function(id) {
+      document.getElementById(id).classList.remove('on');
+    });
+    document.body.style.overflow = '';
+  }
+});
+
+// ---
+function switchToRegister() {
+  document.getElementById('loginSec').style.display = 'none';
+  document.getElementById('regSec').style.display = 'block';
+}
+function switchToLogin() {
+  document.getElementById('regSec').style.display = 'none';
+  document.getElementById('loginSec').style.display = 'block';
+}
+function loginWithGoogle() {
+  simulateLogin({name:'Usuario Google', email:'demo@gmail.com', plan:'Plan Demo'});
+}
+function loginWithEmail() {
+  var email = document.getElementById('lEmail').value;
+  var pass = document.getElementById('lPass').value;
+  if (!email || !pass) { alert('Completa todos los campos.'); return; }
+  simulateLogin({name: email.split('@')[0], email: email, plan:'Plan Demo'});
+}
+function registerUser() {
+  var nom = document.getElementById('rNom').value;
+  var mail = document.getElementById('rMail').value;
+  var pass = document.getElementById('rPass').value;
+  if (!nom || !mail || !pass) { alert('Completa todos los campos.'); return; }
+  currentUser = {name: nom, email: mail, plan:'Prueba 7 dias'};
+  closeModal('loginModal');
+  showToast('Bienvenido ' + nom + '! Revisa tu email ');
+  updateNav();
+  setTimeout(function() { openUserPanel(); }, 800);
+}
+function simulateLogin(user) {
+  currentUser = user;
+  closeModal('loginModal');
+  showToast('Bienvenido de vuelta, ' + user.name + '! ');
+  updateNav();
+  setTimeout(function() { openUserPanel(); }, 700);
+}
+function updateNav() {
+  var btn = document.querySelector('.nav-btn');
+  if (btn && currentUser) {
+    btn.textContent = currentUser.name.split(' ')[0];
+    btn.onclick = function() { openUserPanel(); };
+  }
+}
+
+// ---
+function showTab(id) {
+  ['t-mem','t-hue','t-cui'].forEach(function(t) {
+    var el = document.getElementById(t);
+    if (el) el.style.display = 'none';
+  });
+  document.querySelectorAll('.tab').forEach(function(b) { b.classList.remove('on'); });
+  var tab = document.getElementById(id);
+  if (tab) tab.style.display = 'block';
+  var idx = {'t-mem':0,'t-hue':1,'t-cui':2}[id];
+  var tabs = document.querySelectorAll('.tab');
+  if (tabs[idx]) tabs[idx].classList.add('on');
+}
+
+// ---
+function renderComments() {
+  var form = document.querySelector('.com-form');
+  if (!form) return;
+  var parent = form.parentNode;
+  parent.querySelectorAll('.com-bub').forEach(function(b) { b.remove(); });
+  comments.forEach(function(c) {
+    var d = document.createElement('div');
+    d.className = 'com-bub';
+    d.dataset.id = c.id;
+    d.innerHTML = '<strong>' + c.name + '</strong><p>' + c.text + '</p><button class="edt" onclick="editCom(' + c.id + ')">editar</button>';
+    parent.insertBefore(d, form);
+  });
+}
+function addComment() {
+  var n = document.querySelector('.comment-input-name');
+  var t = document.querySelector('.comment-input');
+  if (!n || !t || !n.value.trim() || !t.value.trim()) { showToast('Completa nombre y mensaje'); return; }
+  comments.push({id: Date.now(), name: n.value.trim(), text: t.value.trim()});
+  n.value = ''; t.value = '';
+  renderComments();
+  showToast('Mensaje enviado con amor! ');
+}
+function editCom(id) {
+  var c = comments.find(function(x) { return x.id === id; });
+  if (!c) return;
+  var txt = prompt('Edita tu mensaje:', c.text);
+  if (txt !== null && txt.trim()) { c.text = txt.trim(); renderComments(); }
+}
+
+// ---
+function toggleBilling() {
+  isAnual = !isAnual;
+  var btn = document.getElementById('togBtn');
+  var lm = document.getElementById('lblM');
+  var la = document.getElementById('lblA');
+  if (btn) btn.classList.toggle('active', isAnual);
+  if (lm) lm.classList.toggle('on', !isAnual);
+  if (la) la.classList.toggle('on', isAnual);
+  document.querySelectorAll('.amount').forEach(function(el) {
+    el.textContent = isAnual ? el.dataset.a : el.dataset.m;
+  });
+  document.querySelectorAll('.pper').forEach(function(el) {
+    el.textContent = isAnual ? 'ANUAL /12' : 'MENSUAL';
+  });
+  showToast(isAnual ? ' Plan anual - 2 meses gratis!' : ' Plan mensual');
+}
+
+// ---
+function sendWhatsAppAlert() {
+  var numero = '5491198765432';
+  var nombre = (currentUser && currentUser.name) ? currentUser.name : 'Usuario';
+  if (!navigator.geolocation) {
+    var msg = encodeURIComponent('!! EMERGENCIA
+Nombre: ' + nombre + '
+Necesito ayuda urgente. Sin GPS disponible.
+Llamar al 911.');
+    window.open('https://wa.me/' + numero + '?text=' + msg, '_blank');
+    return;
+  }
+  showToast('[GPS] Obteniendo ubicacion...');
+  navigator.geolocation.getCurrentPosition(
+    function(pos) {
+      var lat = pos.coords.latitude.toFixed(6);
+      var lng = pos.coords.longitude.toFixed(6);
+      var link = 'https://maps.google.com/?q=' + lat + ',' + lng;
+      var msg = encodeURIComponent('!! EMERGENCIA MEDICA
+Nombre: ' + nombre + '
+[GPS] Ubicacion: ' + link + '
+
+Llamar al 911 o venir de inmediato.');
+      window.open('https://wa.me/' + numero + '?text=' + msg, '_blank');
+    },
+    function() {
+      var msg = encodeURIComponent('!! EMERGENCIA MEDICA
+Nombre: ' + nombre + '
+No se pudo obtener GPS.
+Llamar al 911 urgente.');
+      window.open('https://wa.me/' + numero + '?text=' + msg, '_blank');
+    },
+    {enableHighAccuracy: true, timeout: 8000}
+  );
+}
+
+// ---
+function sendContact(e) {
+  e.preventDefault();
+  var nom = document.getElementById('cNom').value;
+  var mail = document.getElementById('cMail').value;
+  var asun = document.getElementById('cAsun').value;
+  var msg = document.getElementById('cMsg').value;
+  var body = 'Nombre: ' + nom + '
+Email: ' + mail + '
+Asunto: ' + asun + '
+
+' + msg;
+  window.location.href = 'mailto:EMAIL1@tudominio.com,EMAIL2@tudominio.com?subject=' + encodeURIComponent('CDV: ' + asun) + '&body=' + encodeURIComponent(body);
+  document.getElementById('conOk').style.display = 'block';
+  document.getElementById('conForm').reset();
+  setTimeout(function() { document.getElementById('conOk').style.display = 'none'; }, 5000);
+}
+
+// ---
+function adminLogin() {
+  var p = document.getElementById('admPass').value;
+  if (p === 'admin2025' || p === 'micv2025') {
+    document.getElementById('admLogin').style.display = 'none';
+    document.getElementById('admDash').style.display = 'block';
+  } else {
+    alert('Contrasena incorrecta. (Demo: admin2025)');
+  }
+}
+
+// ---
+function showToast(msg) {
+  var old = document.querySelector('.toast-msg');
+  if (old) old.remove();
+  var t = document.createElement('div');
+  t.className = 'toast-msg';
+  t.innerHTML = msg;
+  t.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(60px);background:#1a1a1a;color:#ECDCC5;padding:13px 24px;border-radius:50px;font-family:"Microgramma","Roboto Condensed",sans-serif;font-size:12px;z-index:9999;box-shadow:0 8px 28px rgba(0,0,0,.4);border:1px solid rgba(88,191,188,.2);transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .3s;letter-spacing:1px;';
+  document.body.appendChild(t);
+  requestAnimationFrame(function() { t.style.transform = 'translateX(-50%) translateY(0)'; });
+  setTimeout(function() {
+    t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(16px)';
+    setTimeout(function() { t.remove(); }, 400);
+  }, 3000);
+}
+
+// ---
+(function() {
+  var c = document.getElementById('pcv');
+  if (!c) return;
+  var ctx = c.getContext('2d');
+  function resize() { c.width = window.innerWidth; c.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  var COLS = ['#58BFBC','#4C8FAA','#EFCC94','#ECDCC5'];
+  var pts = Array.from({length:25}, function() {
+    return {
+      x: Math.random()*c.width, y: Math.random()*c.height,
+      vx: (Math.random()-.5)*.35, vy: (Math.random()-.5)*.35,
+      r: Math.random()*1.4+.4,
+      color: COLS[Math.floor(Math.random()*COLS.length)],
+      op: Math.random()*.3+.1
+    };
+  });
+  var raf;
+  function draw() {
+    ctx.clearRect(0,0,c.width,c.height);
+    pts.forEach(function(p) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x<0) p.x=c.width; if (p.x>c.width) p.x=0;
+      if (p.y<0) p.y=c.height; if (p.y>c.height) p.y=0;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.op;
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(draw);
+  }
+  draw();
+  document.addEventListener('visibilitychange', function() {
+    if (document.hidden) cancelAnimationFrame(raf); else draw();
+  });
+})();
+
+// ---
+(function() {
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.1});
+  document.querySelectorAll('.feat, .p-row, .qr-pre, .adm-stat').forEach(function(el, i) {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(22px)';
+    el.style.transition = 'opacity .5s ease ' + (i*.06) + 's, transform .5s ease ' + (i*.06) + 's';
+    obs.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
